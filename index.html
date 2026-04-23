@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>REAL O NO REAL</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body { 
+      font-family: 'Garamond', serif; 
+      background-color: #1a1a1a; 
+      height: 100vh; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      color: #e0e0e0;
+    }
+
+    .portada { 
+      width: 400px; 
+      height: 600px; 
+      background: #2a2a2a; 
+      background-image: 
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0%, transparent 100%),
+        url('https://www.transparenttextures.com/patterns/leather.png'); 
+      border: 2px solid #3a3a3a;
+      border-right: 4px solid #111;
+      border-radius: 5px 20px 20px 5px; 
+      position: relative; 
+      box-shadow: 20px 20px 50px rgba(0, 0, 0, 0.8), inset -5px 0 10px rgba(0,0,0,0.5); 
+      padding: 20px; 
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .portada:hover {
+      transform: scale(1.02);
+    }
+
+    .portada::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 50px; height: 100%;
+      background: linear-gradient(to right, #1a1a1a, #3a3a3a 40%, #222 60%, #111 100%);
+      border-right: 1px solid rgba(197, 160, 89, 0.3);
+      box-shadow: 2px 0 5px rgba(0,0,0,0.5);
+    }
+    
+    .lomo-decor {
+      position: absolute;
+      left: 0; width: 50px; height: 100%;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      padding: 40px 0;
+      pointer-events: none;
+    }
+    .lomo-decor span {
+      height: 4px;
+      width: 100%;
+      background: rgba(0,0,0,0.4);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .esquina {
+      position: absolute;
+      width: 40px; height: 40px;
+      border: 2px solid #c5a059;
+      z-index: 3;
+    }
+    .top-right { top: 10px; right: 10px; border-left: none; border-bottom: none; border-radius: 0 10px 0 0; }
+    .bottom-right { bottom: 10px; right: 10px; border-left: none; border-top: none; border-radius: 0 0 10px 0; }
+
+    .titulo { 
+      font-size: 2.8em; 
+      color: #008f39;
+      text-transform: uppercase;
+      text-align: center; 
+      letter-spacing: 6px; 
+      margin-top: 40px;
+      margin-left: 40px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+      position: relative;
+      z-index: 4;
+    }
+
+    .titulo span { color: #ff4500; display: block; font-size: 0.6em; } 
+
+    .sinsajo-img {
+      width: 200px;
+      margin: 40px auto;
+      margin-left: 100px;
+      display: block;
+      position: CENTER;
+      z-index: 4;
+    }
+
+    .etiqueta { 
+      width: 70%; 
+      margin: 6px auto; 
+      margin-left: 80px;
+      border-top: 1px solid #D4AF37;
+      border-bottom: 1px solid #D4AF37;
+      padding: 15px 0;
+      font-size: 1em; 
+      color: #D4AF37; 
+      text-align: center;
+      letter-spacing: 2px;
+      background: rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 4;
+    }
+
+    .piePortada { 
+      width: 100%; 
+      margin-top: 30px; 
+      padding-left: 50px;
+      font-size: 0.9em; 
+      color: #E0E0E0; 
+      text-align: center;
+      letter-spacing: 3px;
+      position: relative;
+      z-index: 4;
+    }
+
+    #paginaInterior {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background-color: #0d0d0d;
+      z-index: 10;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .cuaderno-abierto {
+      width: 800px;
+      height: 600px;
+      box-shadow: 0px 0px 50px rgba(0,0,0,1);
+      border-radius: 5px;
+      overflow: hidden;
+      position: relative;
+      border: 2px solid #333;
+    }
+
+    .contenedor-hojas {
+      display: flex;
+      width: fit-content;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .hoja {
+      width: 400px;
+      height: 600px;
+      background-color: #e8e4d9; 
+      background-image: repeating-linear-gradient(#e8e4d9, #e8e4d9 30px, #d1ccc0 31px);
+      border-left: 1px solid #999;
+      padding: 40px;
+      color: #222;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .hoja h2 { 
+      color: #8b0000; 
+      text-transform: uppercase;
+      font-size: 1.3em;
+      border-bottom: 2px solid #8b0000;
+      margin-bottom: 20px;
+    }
+
+    .controles { margin-top: 25px; display: flex; gap: 30px; }
+    .btn-nav {
+      background-color: transparent;
+      color: #c5a059;
+      border: 1px solid #c5a059;
+      padding: 10px 25px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: 0.3s;
+    }
+    .btn-nav:hover:not(:disabled) {
+      background-color: #c5a059;
+      color: black;
+      box-shadow: 0 0 15px #c5a059;
+    }
+    .btn-nav:disabled { opacity: 0.2; cursor: not-allowed; }
+
+    .cerrar { 
+      position: absolute; top: 20px; right: 30px; 
+      background: none; color: #ff4500; border: 1px solid #ff4500;
+      padding: 5px 15px; cursor: pointer;
+    }
+    
+.hoja.contraportada {
+  background: #2a2a2a;
+  background-image: url('https://www.transparenttextures.com/patterns/leather.png');
+  border-left: 10px solid #111; 
+  display: top;
+  flex-direction: column;
+  justify-content: center;
+  align-items: top;
+  color: #c5a059;
+  text-align: center;
+}
+
+.contraportada h2 {
+  color: #D4AF37 !important;
+  border-bottom: none !important;
+  font-size: 1.5em;
+  letter-spacing: 1px;
+}
+
+.contraportada p {
+  color: #E0E0E0 !important;
+  border-bottom: none !important;
+  font-size: 0.8em;
+
+}
+  </style>
+</head>
+<body>
+
+  <div class="portada" id="portada" onclick="abrirCuaderno()">
+    <div class="lomo-decor"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="esquina top-right"></div>
+    <div class="esquina bottom-right"></div>
+
+    <div class="titulo">REAL <span>O NO REAL</span></div>
+    <img class="sinsajo-img" src="juegos.png" width="100" height="200" alt="Sinsajo">
+    <div class="etiqueta">CRONICAS DE UNA ALIANZA QUE EL CAPITOLIO NUNCA VIO VENIR</div>
+    <div class="piePortada">UNA OBRA DE IVAN Y ALESITA</div>
+  </div>
+
+  <div id="paginaInterior">
+    <button class="cerrar" onclick="cerrarCuaderno()">VOLVER AL DISTRITO</button>
+
+    <div class="cuaderno-abierto">
+      <div class="contenedor-hojas" id="contenedorHojas">
+        
+        <div class="hoja">
+          <h2>✧ LA COSECHA.. ✧</h2>
+          <p>En un mundo con más de ocho mil millones de personas, y un universo digital donde es 
+          tan facil perderse entre el ruido, las probabilidades de que dos desconocidos conecten de
+          verdad son casi inexistentes.</p>
+          <br>
+          <p>Según las reglas de Panem, la cosecha es un sorteo que nadie quiere ganar. Pero en nuestra
+          historia, el sorteo funciono al reves. El destino metio nuestras manos en la urna y, contra todo
+          pronostico, saco nuestros nombres al mismo tiempo. No hubo tributos, solo dos personas que, sin saberlo,
+          estaban a punto de inciar su propia revolución a traves de una pantalla.</p>
+          <p>Aquel primer mensaje no fue un anuncio de guerra, sino el inicio de una alianza que ninguna arena podrá
+          destruir. Fue el momento en que la suerte, por primera vez, estuvo realmente a nuestro favor.</p>
+        </div>
+
+        <div class="hoja"> 
+          <h2>✧ EL DIENTE DE LEÓN ✧</h2> 
+          <p>En la historia, el diente de león es la promesa de que la vida puede volver a ser buena, sin importar cuanta
+          ceniza haya caido antes. Para mi, este capítulo comenzó cuando tus mensajes se convirtieron en ese pequeño brote
+          de color en medio de la rutina</p>
+          <br>
+          <p>Conocerte no fue un entrenamiento forzado, fue ver cómo crecía algo real en un terreno donde yo no esperaba encontrar
+          nada. Fue descubrir que nuestras pláticas tienen el poder de cambiarme el ánimo, que compartimos una forma única de ver las 
+          cosas y que, extrañamente, tus palabras se sienten como estar en casa, aunque tu casa esté a cientos de kilómetros de la mía.</p>
+          <p>Aprendí que no necesito verte en persona para saber que eres real. Eres la prueba de que incluso en el mundo digital, donde todo 
+          parece artificial, puede nacer una conexión auténtica.</p>
+        </div>
+
+        <div class="hoja">
+          <h2>✧ LA ALIANZA POR ELECCIÓN ✧</h2>
+          <p>En un mundo donde todo es efímero y los mensajes se borran con la misma rapidez con la que se escriben, quedarse es un acto de rebeldía.
+          Este capítulo no se trata de cómo el destino nos unió, sino de cómo nosotros decidimos mantenernos cerca cada día..</p>
+        <P>Ser aliados para mí significa haberte elegido entre todas las voces posibles. Y la distancia es el Capitolio tratando de decirnos que no es posible, 
+        pero nuestra alianza es la prueba de que el mapa no tiene la última palabra. No estoy aquí por azar, ni porque no hubiera más opciones en la arena. 
+        Estoy aquí porque, de todas las personas que podrían estar al otro lado de la pantalla, solo tú haces que el juego valga la pena. Es una decisión real. Es mi elección.</P>
+        </div>
+
+        <div class="hoja">
+          <h2>✧ ¿REAL O NO REAL? ✧</h2>
+          <p>Hay quienes creen que el mundo se divide en lo que está cerca y lo que está lejos, pero nosotros sabemos que la realidad no se mide con mapas. En este capítulo, la única verdad 
+          es la que hemos construido mensaje tras mensaje, sin distracciones y sin filtros. A veces, el Capitolio intenta convencernos de que lo que no se puede tocar no existe, pero lo
+          nuestro ha demostrado ser más resistente que cualquier obstáculo. Es la seguridad de saber que estás ahí al otro lado, la complicidad que no necesita explicaciones y esa lealtad que se mantiene intacta a pesar de los kilómetros..</p>
+          <p>No es un guion, ni es parte de un juego. Es lo que sucede cuando dos personas deciden ser honestas en un mundo que prefiere las apariencias. Si hoy me detengo a preguntarte si todo esto
+          que compartimos es verdad, la respuesta no necesita vueltas: Real.</p>
+        </div>
+
+       <div class="hoja">
+          <h2>✧ EL HORIZONTE DE LA LIBERTAD ✧</h2>
+          <p>En los juegos, la libertad no se encuentra dentro de la arena, sino en el lugar que todos creían inexistente. Para nosotros, ese lugar es el momento en que la pantalla finalmente se apague para dar paso a la realidad.</p>
+          <p>Este capítulo es la promesa de que no nos quedaremos siendo solo palabras en el aire o mensajes guardados en una memoria digital. Hemos resistido a la distancia con la misma fuerza con la que un distrito se levanta contra
+          el Capitolio; no por obligación, sino por la convicción de que lo que nos espera al final del camino vale cada segundo de espera. Estamos construyendo nuestro propio refugio, un espacio donde el tiempo y los kilómetros ya no tengan
+          poder sobre nosotros. Nuestra historia no se detiene aquí; este es solo el lugar donde tomamos impulso para alcanzar todo lo que planeamos. El juego está por terminar, y nuestra verdadera historia apenas está por comenzar.</p>
+        </div>
+        
+        <div class="hoja">
+          <h2>✧ EL VUELO DEL SINSAJO ✧ </h2>
+          <p>Hubo un momento en el que dejamos de seguir las reglas y empezamos a crear las nuestras. Este capítulo es el registro de esa transformación: cuando dejamos de ser simplemente dos personas que hablaban para convertirnos en algo que nadie puede detener.</p>
+        <P>Como un Sinsajo que extiende sus alas por primera vez, nuestra historia ha cobrado un vuelo propio. Hemos superado los límites de lo que otros consideran posible a través de una pantalla y hemos demostrado que nuestra conexión es más fuerte que cualquier barrera. 
+        Ya no somos los mismos que empezaron en el primer capítulo; ahora somos la prueba de que el sentimiento es capaz de incendiar incluso la distancia más fría. No somos un experimento, ni una coincidencia. Somos el resultado de cada palabra, de cada noche y de cada decisión 
+        de no soltarnos. El fuego se ha propagado, y ahora no hay vuelta atrás. Lo que hemos construido es libre, es real y es nuestro.</P>
+        </div>
+        <div class="hoja">
+  <h2>✧ EPILOGO: EL PRADO ✧</h2>
+  <p>Después de tanto ruido, finalmente llegamos al silencio. Este no es el final de un libro, sino el momento en que las páginas se terminan para que la vida real tome el control.
+  Algún día, la distancia será solo una anécdota que contaremos en voz baja. Recordaremos estos capítulos como la arena donde aprendimos a elegirnos, donde cada mensaje fue una semilla y cada palabra un acto de resistencia. Pero hoy, 
+  ese tiempo de espera se cierra aquí. Ya no hay más distritos, ni cámaras, ni juegos. Solo quedamos nosotros, en ese lugar seguro que construimos letra a letra. He guardado cada parte de nuestra historia en este refugio digital para que nunca olvides que, cuando el mundo parecía demasiado grande, 
+  nosotros fuimos lo suficientemente valientes para acortarlo. Mi respuesta a lo que fuimos, a lo que somos y a todo lo que nos falta por vivir, no ha cambiado desde el primer capítulo.
+Real.</p>
+</div>
+
+<div class="hoja contraportada">
+  <div class="esquina top-right" style="border-left: none; border-bottom: none;"></div>
+  <div class="esquina bottom-right" style="border-left: none; border-top: none;"></div>
+   <h2>SINOPSIS</h2>
+   <p>DOS PERSONAS DE DISTINTOS DISTRITOS. UNA ARENA DIGITAL QUE PARECIA INFINITA. LO QUE COMENZÓ COMO UN SIMPLE INTERCAMBIO DE SEÑALES SE CONVIRTIO EN LA REBELION MAS GRANDE DE TODAS: LA DE DOS CORAZONES QUE DECIDIERON NO SEGUIR LAS REGLAS DE LA DISTANCIA.
+  ESTA NO ES SOLO UNA RECOPILACION DE CAPITULOS. ES LA PRUEBA DE QUE, CUANDO LA CONEXION ES VERDADERA, NO HAY CAPITOLIO QUE PUEDA DETENERLA.</p>
+   <br>
+  <h2>SOBRE EL AUTOR</h2>
+   <p>IVÁN Y ALESITA. EL, UN CREADOR QUE ENCUENTRA EN LAS PANTALLAS EL LIENZO PERFECTO PARA LO QUE SIENTE. ELLA, LA LUZ QUE HACE QUE EL DISEÑO COBRE VIDA. EN ESTA COLABORACIÓN, NO HAY JERARQUIAS: AMBOS SON LOS PROTAGONISTAS, LOS EDITORES Y LA RAZON POR LA CUAL 
+   ESTE LIBRO TIENE UN FINAL FELIZ. UN AUTOR QUE DISEÑA PARA ELLA; UNA LECTORA QUE INSPIRA CADA TRAZO. LA ALIANZA PERFECTA EN UN MUNDO DE DISTANCIAS.</p>
+   <br>
+   <br>
+   <img src="barras.jpg" width="320" height="70" alt="barras">
+
+</div>
+      </div>
+      
+    </div>
+
+    <div class="controles">
+      <button class="btn-nav" id="btnAnt" onclick="mover(-1)" disabled>Anterior</button>
+      <button class="btn-nav" id="btnSig" onclick="mover(1)">Siguiente</button>
+    </div>
+  </div>
+
+  <script>
+    let paginaActual = 0;
+    const contenedor = document.getElementById('contenedorHojas');
+    const totalPaginas = document.querySelectorAll('.hoja').length;
+
+    function abrirCuaderno() {
+      document.getElementById('portada').style.display = 'none';
+      document.getElementById('paginaInterior').style.display = 'flex';
+    }
+
+    function cerrarCuaderno() {
+      document.getElementById('paginaInterior').style.display = 'none';
+      document.getElementById('portada').style.display = 'block';
+    }
+
+    function mover(direccion) {
+      paginaActual += direccion * 2;
+      if (paginaActual < 0) paginaActual = 0;
+      if (paginaActual >= totalPaginas) paginaActual = totalPaginas - 2;
+
+      const desplazamiento = (paginaActual / 2) * 800;
+      contenedor.style.transform = `translateX(-${desplazamiento}px)`;
+
+      document.getElementById('btnAnt').disabled = (paginaActual === 0);
+      document.getElementById('btnSig').disabled = (paginaActual >= totalPaginas - 2);
+    }
+  </script>
+</body>
+
+</html>
